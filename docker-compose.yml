@@ -1,5 +1,5 @@
-# Piler stack. piler image is built by ./build.sh - if your Docker host is a swarm node other
-# than this one, push it to a registry (build.sh -t registry/piler:tag -p) and change the image below.
+# Piler stack. The piler image is built and published to ghcr.io/legalweb/piler by GitHub Actions
+# (.github/workflows/build.yml, weekly + on Dockerfile changes). Private package: hosts need `docker login ghcr.io` with a read:packages token.
 
 services:
   mysql:
@@ -52,7 +52,7 @@ services:
       piler-internal:
 
   piler:
-    image: local/piler:1.4.9-patched
+    image: ghcr.io/legalweb/piler:latest
     container_name: piler
     init: true
     environment:
